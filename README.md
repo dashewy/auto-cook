@@ -20,6 +20,8 @@ Run the scripts from this directory so they can find `recipes.yaml` / `recipes.j
 Recipes live in `recipes.yaml` (used by the entry scripts) or `recipes.json`. Both use the same shape: meal type → dish → ingredient quantities.
 
 YAML dish names use underscores (`eggs_on_toast`). JSON dish names use spaces (`eggs on toast`). The YAML path is the one the CLIs actually load.
+> [!NOTE]
+> If you want the ease of mainting the yaml file but speed and simpilicity of json use some like the transfrom.rs file in this repo
 
 ```yaml
 breakfast:
@@ -157,6 +159,8 @@ Set up a Python runtime in Shortcuts with whatever method you prefer, then wire 
 | `manual_run.py` | Chosen-meals CLI |
 | `recipes.yaml` | Recipe data used by the CLIs |
 | `recipes.json` | Alternate recipe data (same ideas, different naming) |
+| `transform.rs` | A quick example of a bin file you can use to transform yaml to json with type saftey |
+
 
 # TODO
 - setup `easy` section to pull only easy recipes
