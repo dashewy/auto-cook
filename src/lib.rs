@@ -1,8 +1,9 @@
-use std::{fs::File, error::Error, collections::HashMap};
+pub mod transform;
 
-use serde::Deserialize;
+use std::collections::HashMap;
+use serde::{ Deserialize, Serialize};
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Recipes {
     pub num_breakfast: i8,
     pub num_lunch: i8,
@@ -12,7 +13,7 @@ pub struct Recipes {
     pub dinner: Vec<Meal>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct Meal {
     pub name: String,
     pub ingredients: HashMap<String, i32>,
@@ -21,9 +22,3 @@ pub struct Meal {
     pub seasonings: HashMap<String,i32>,
 }
 
-pub fn fetch_yaml(file_path: &str) -> Result<Recipes, Box<dyn Error>> {
-    let yaml_file = File::open(file_path)?;
-    let recipes: Recipes = serde_saphyr::from_reader(yaml_file)?;
-
-    Ok(recipes)
-}
