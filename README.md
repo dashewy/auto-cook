@@ -161,7 +161,148 @@ Set up a Python runtime in Shortcuts with whatever method you prefer, then wire 
 | `recipes.json` | Alternate recipe data (same ideas, different naming) |
 | `transform.rs` | A quick example of a bin file you can use to transform yaml to json with type saftey |
 
+## WIP
+
+rust layout 
+
+``` yaml
+  num_breakfast: 1
+  num_lunch: 2
+  num_dinner: 3
+  
+  breakfast:
+    - name: 'eggs on toast'
+      ingredients:
+        loaf_sourdough: 1
+        eggs: 12
+      instructions: |
+        Toast as much bread as you want
+        fry egg with salt and pepper
+      seasonings:
+        salt: 1
+        pepper: 1
+    - name: 'oatmeal'
+      ingredients:
+        oats: 1
+        flax_seed: 1
+        fruit: 1
+        milk: 1
+      instructions: ''
+      seasonings: {}
+  
+  lunch:
+    - name: 'sandwich'
+      ingredients:
+        deli_turkey: 2
+        sliced_cheese: 1
+        rolls: 6 
+        pickles: 1
+      instructions: ''
+      seasonings: {}
+  
+  dinner:
+    - name: 'spaghetti'
+      ingredients:
+        ground_beef: 1
+        spaghetti: 1
+        red_sauce: 1
+      instructions: |
+        Cook spaghetti
+        Cook ground beef with onion
+        Combine with a little parm and olive oil
+      seasonings:
+        salt: 1
+        pepper: 1
+        basil: 1
+        garlic: 1
+        olive_oil: 1
+        parmesean: 1
+    - name: 'aglio o olio'
+      ingredients:
+        spaghetti: 1
+        shallots: 1
+        garlic: 1
+      instructions: |
+        cook pasta for 3 min and then cool in air tight bowl 
+        warm up olive oil and put in shallots and red pepper flakes 
+        add in noodles and heat up
+        add in some starch water
+      seasonings: 
+        red_pepper_flakes: 1
+        salt: 1
+        pepper: 1
+```
+after transformer 
+
+```json
+  {
+    "num_breakfast": 1,
+    "num_lunch": 2,
+    "num_dinner": 3,
+    "breakfast": [
+      {
+        "name": "eggs on toast",
+        "ingredients": {
+          "eggs": 12,
+          "loaf_sourdough": 1
+        },
+        "instructions": "Toast as much bread as you want\nfry egg with salt and pepper\n",
+        "seasonings": {
+          "salt": 1,
+          "pepper": 1
+        }
+      }
+    ],
+    "lunch": [
+      {
+        "name": "sandwich",
+        "ingredients": {
+          "pickles": 1,
+          "sliced_cheese": 1,
+          "rolls": 6,
+          "deli_turkey": 2
+        },
+        "instructions": "",
+        "seasonings": {}
+      }
+    ],
+    "dinner": [
+      {
+        "name": "spaghetti",
+        "ingredients": {
+          "red_sauce": 1,
+          "ground_beef": 1,
+          "spaghetti": 1
+        },
+        "instructions": "Cook spaghetti\nCook ground beef with onion\nCombine with a little parm and olive oil\n",
+        "seasonings": {
+          "basil": 1,
+          "garlic": 1,
+          "olive_oil": 1,
+          "pepper": 1,
+          "salt": 1,
+          "parmesean": 1
+        }
+      },
+      {
+        "name": "aglio o olio",
+        "ingredients": {
+          "spaghetti": 1,
+          "shallots": 1,
+          "garlic": 1
+        },
+        "instructions": "cook pasta for 3 min and then cool in air tight bowl \nwarm up olive oil and put in shallots and red pepper flakes \nadd in noodles and heat up\nadd in some starch water\n",
+        "seasonings": {
+          "red_pepper_flakes": 1,
+          "salt": 1,
+          "pepper": 1
+        }
+      }
+    ]
+  }
+```
+
 
 # TODO
 - setup `easy` section to pull only easy recipes
-
+- set up rust selector
