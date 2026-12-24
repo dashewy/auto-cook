@@ -163,7 +163,7 @@ Set up a Python runtime in Shortcuts with whatever method you prefer, then wire 
 
 ## WIP
 
-rust layout 
+rust structure
 
 ``` yaml
   num_breakfast: 1
