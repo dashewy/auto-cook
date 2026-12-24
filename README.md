@@ -251,6 +251,17 @@ after transformer
           "salt": 1,
           "pepper": 1
         }
+      },
+      {
+        "name": "oatmeal",
+        "ingredients": {
+          "fruit": 1,
+          "flax_seed": 1,
+          "oats": 1,
+          "milk": 1
+        },
+        "instructions": "",
+        "seasonings": {}
       }
     ],
     "lunch": [
